@@ -1,0 +1,11 @@
+{
+  "name": "distantmoon",
+  "owner": { "name": "Distant Moon" },
+  "metadata": { "description": "Distant Moon's Claude Code workflows (Adobe bridges, book plates, ...)" },
+  "plugins": [
+    { "name": "adobe-bridges", "source": "./plugins/adobe-bridges",
+      "description": "Lets Claude drive Photoshop, Premiere Pro and After Effects (ExtendScript bridges, MCP servers, ps-run / pr-run / ae-run)" },
+    { "name": "book-plates", "source": "./plugins/book-plates",
+      "description": "Print images onto filmed book pages: B-Roll master setup, book-shot selects, plate compositing, Premiere placement" }
+  ]
+}

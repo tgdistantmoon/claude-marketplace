@@ -1,0 +1,7 @@
+{
+  "name": "adobe-bridges",
+  "version": "0.1.0",
+  "description": "Lets Claude drive Photoshop, Premiere Pro and After Effects on macOS: ExtendScript bridges, MCP tools, and the ps-run / pr-run / ae-run commands.",
+  "author": { "name": "Distant Moon" },
+  "keywords": ["photoshop", "premiere", "after-effects", "extendscript", "mcp"]
+}

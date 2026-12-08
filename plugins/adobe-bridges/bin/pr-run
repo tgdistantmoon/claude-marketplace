@@ -1,0 +1,16 @@
+#!/bin/bash
+# Run ExtendScript in Premiere Pro through the MCP Bridge CEP panel and print the result JSON.
+#   pr-run file.jsx   |   pr-run -e 'app.project.activeSequence.name'
+# Env: PR_TIMEOUT=seconds (default 60), PREMIERE_MCP_PORT (default 47823)
+set -e
+TOKEN_FILE="$HOME/Documents/premiere-mcp-bridge/token"
+[ -s "$TOKEN_FILE" ] || { echo "No Premiere bridge token: open Window > Extensions > MCP Bridge in Premiere (run /adobe-bridges:setup if the panel isn't installed)" >&2; exit 1; }
+TOKEN=$(cat "$TOKEN_FILE")
+if [ "$1" = "-e" ]; then
+  BODY=$(python3 -c 'import json,sys; print(json.dumps({"code": sys.argv[1]}))' "$2")
+else
+  BODY=$(python3 -c 'import json,os,sys; print(json.dumps({"filePath": os.path.abspath(sys.argv[1])}))' "$1")
+fi
+curl -sS --max-time "${PR_TIMEOUT:-60}" -H "x-mcp-token: $TOKEN" -H 'content-type: application/json' \
+  -d "$BODY" "http://127.0.0.1:${PREMIERE_MCP_PORT:-47823}/eval" || { echo "Bridge not reachable (open Window > Extensions > MCP Bridge in Premiere)" >&2; exit 1; }
+echo

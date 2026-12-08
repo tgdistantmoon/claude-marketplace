@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { background:#232323; color:#ccc; font:12px -apple-system, sans-serif; margin:10px; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#888; margin-right:6px; }
+  .on { background:#3c3; } .err { background:#d33; }
+  #log { margin-top:8px; font:11px Menlo, monospace; color:#999; white-space:pre-wrap; max-height:150px; overflow:auto; }
+</style>
+</head>
+<body>
+<div><span id="dot" class="dot"></span><span id="status">Starting…</span></div>
+<div id="count">0 commands</div>
+<div id="log"></div>
+<script>
+// Show any startup error on the panel itself (CEP logs don't capture JS errors).
+window.onerror = function (msg, src, line) {
+  document.getElementById('status').textContent = 'Error: ' + msg + ' (line ' + line + ')';
+  document.getElementById('dot').className = 'dot err';
+};
+if (typeof require !== 'function') {
+  if (window.cep_node && window.cep_node.require) { window.require = window.cep_node.require; }
+  else { throw new Error('Node.js not available in panel (require undefined)'); }
+}
+</script>
+<script>
+// Premiere Pro MCP bridge — panel side. Runs a localhost HTTP server (CEP Node.js)
+// and forwards ExtendScript to Premiere via evalScript.
+//   GET  /health         -> {"ok":true,...}
+//   POST /eval {code}    -> {"ok":true,"result":...} | {"ok":false,"error":...}
+//   POST /eval {filePath}
+// Every request needs header x-mcp-token = contents of ~/Documents/premiere-mcp-bridge/token.
+const http = require('http');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const crypto = require('crypto');
+
+const PORT = 47823;
+const DIR = path.join(os.homedir(), 'Documents', 'premiere-mcp-bridge');
+const TOKEN_FILE = path.join(DIR, 'token');
+const HOST_JSX = path.join(path.dirname(decodeURIComponent(window.location.pathname)), '..', 'host', 'host.jsx');
+
+const $ = id => document.getElementById(id);
+let count = 0;
+function setStatus(text, cls) { $('status').textContent = text; $('dot').className = 'dot ' + (cls || ''); }
+function log(line) {
+  const el = $('log');
+  el.textContent = (new Date().toLocaleTimeString() + '  ' + line + '\n' + el.textContent).slice(0, 4000);
+}
+
+fs.mkdirSync(DIR, { recursive: true });
+let token = '';
+try { token = fs.readFileSync(TOKEN_FILE, 'utf8').trim(); } catch (e) {}
+if (!token) {
+  token = crypto.randomBytes(24).toString('hex');
+  fs.writeFileSync(TOKEN_FILE, token, { mode: 0o600 });
+}
+
+function evalES(script) {
+  return new Promise(resolve => window.__adobe_cep__.evalScript(script, resolve));
+}
+// Escape a JS string as an ExtendScript string literal.
+function lit(s) { return JSON.stringify(String(s)).split(String.fromCharCode(0x2028)).join('\\u2028').split(String.fromCharCode(0x2029)).join('\\u2029'); }
+
+async function ensureHost() {
+  const ok = await evalES('typeof $.global.__mcp === "object" && $.global.__mcp.version === 2');
+  if (ok !== 'true') await evalES('$.evalFile(new File(' + lit(HOST_JSX) + '))');
+}
+
+// Serialize: ExtendScript is single-threaded, run one request at a time.
+let chain = Promise.resolve();
+function runQueued(fn) { const p = chain.then(fn, fn); chain = p.catch(() => {}); return p; }
+
+async function handleEval(body) {
+  await ensureHost();
+  const isFile = !!body.filePath;
+  const src = isFile ? body.filePath : body.code;
+  if (!src) return JSON.stringify({ ok: false, error: "Provide 'code' or 'filePath'." });
+  const out = await evalES('$.global.__mcp.run(' + lit(src) + ', ' + isFile + ')');
+  if (out === 'EvalScript error.' || !out) return JSON.stringify({ ok: false, error: 'EvalScript error (host script failed to load or crashed).' });
+  return out;
+}
+
+function send(res, status, text) {
+  res.writeHead(status, { 'content-type': 'application/json' });
+  res.end(text);
+}
+
+const server = http.createServer((req, res) => {
+  // Reject browsers (they always send Origin) and anything without the token.
+  if (req.headers.origin || req.headers['x-mcp-token'] !== token) {
+    return send(res, 403, JSON.stringify({ ok: false, error: 'forbidden' }));
+  }
+  if (req.method === 'GET' && req.url === '/health') {
+    return send(res, 200, JSON.stringify({ ok: true, app: 'premiere', port: PORT, commands: count }));
+  }
+  if (req.method === 'POST' && req.url === '/eval') {
+    let data = '';
+    req.on('data', c => { data += c; });
+    req.on('end', () => {
+      let body;
+      try { body = JSON.parse(data || '{}'); } catch (e) { return send(res, 400, JSON.stringify({ ok: false, error: 'bad JSON' })); }
+      const label = (body.filePath || body.code || '').replace(/\s+/g, ' ').slice(0, 80);
+      runQueued(() => handleEval(body)).then(out => {
+        count++;
+        $('count').textContent = count + ' commands';
+        let ok = true; try { ok = JSON.parse(out).ok; } catch (e) {}
+        log((ok ? '✓ ' : '✗ ') + label);
+        send(res, 200, out);
+      }, err => send(res, 500, JSON.stringify({ ok: false, error: String(err) })));
+    });
+    return;
+  }
+  send(res, 404, JSON.stringify({ ok: false, error: 'not found' }));
+});
+
+server.on('error', e => {
+  setStatus(e.code === 'EADDRINUSE' ? 'Port ' + PORT + ' already in use' : 'Server error: ' + e.message, 'err');
+});
+server.listen(PORT, '127.0.0.1', () => setStatus('Listening on 127.0.0.1:' + PORT, 'on'));
+window.addEventListener('beforeunload', () => server.close());
+ensureHost().catch(e => log('host load failed: ' + e));
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+#!/bin/bash
+# Run ExtendScript in After Effects through the MCP Bridge Auto panel and print the result.
+#   ./ae-run.sh path/to/script.jsx
+#   ./ae-run.sh -e 'app.project.activeItem.name'
+set -e
+DIR="$HOME/Documents/ae-mcp-bridge"
+if [ "$1" = "-e" ]; then
+  ARGS=$(python3 -c 'import json,sys; print(json.dumps({"code": sys.argv[1]}))' "$2")
+else
+  ARGS=$(python3 -c 'import json,os,sys; print(json.dumps({"filePath": os.path.abspath(sys.argv[1])}))' "$1")
+fi
+echo "{\"command\":\"runScript\",\"args\":$ARGS,\"timestamp\":\"$(date -u +%FT%TZ)\",\"status\":\"pending\"}" > "$DIR/ae_command.json"
+for i in $(seq 1 60); do
+  if grep -qE '"status": *"(completed|error)"' "$DIR/ae_command.json"; then
+    cat "$DIR/ae_mcp_result.json"; echo; exit 0
+  fi
+  sleep 0.5
+done
+echo "Timed out waiting for After Effects (is the bridge panel open with Auto-run on?)" >&2
+exit 1

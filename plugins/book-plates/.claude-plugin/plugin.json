@@ -1,0 +1,8 @@
+{
+  "name": "book-plates",
+  "version": "0.1.0",
+  "description": "Print images onto filmed book pages for course B-roll: B-Roll master setup, book-shot selects, Photoshop plate compositing and Premiere placement, configured per course by book-plates.json.",
+  "author": { "name": "Distant Moon" },
+  "keywords": ["premiere", "photoshop", "vfx", "book-plates"],
+  "dependencies": ["adobe-bridges"]
+}

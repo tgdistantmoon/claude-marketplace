@@ -1,0 +1,11 @@
+{
+  "course": "HOC_XXX01",
+  "courseName": "Course title",
+  "vfxRoot": "/Volumes/TARS/00_Projects/<client>/<course>/03_VFX",
+  "masterProjectsDir": "/Volumes/TARS/00_Projects/<client>/<course>/01_Premiere/MASTER_PROJECTS (USE THESE)",
+  "brollMasterProject": "HOC_XXX01_B-ROLL_MASTER",
+  "brollStringout": "B-Roll",
+  "bannedHeaders": [],
+  "photoshopApp": "",
+  "notes": "Set up by /book-plates:setup. vfxRoot holds BC_Psd/, BC_Plates/, BC_Exports/."
+}

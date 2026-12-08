@@ -1,0 +1,6 @@
+#!/bin/bash
+# Run ExtendScript in Photoshop (AppleScript `do javascript`) and print the result JSON.
+#   ps-run file.jsx   |   ps-run -e 'app.activeDocument.name'
+# Env: PS_UNDO="History name", PS_TIMEOUT=seconds, PHOTOSHOP_APP="Adobe Photoshop 2026"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec node "$ROOT/photoshop-bridge/cli.js" "$@"

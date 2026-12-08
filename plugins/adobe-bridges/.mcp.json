@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "photoshop": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/servers/photoshop/index.js"] },
+    "premiere": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/servers/premiere/index.js"] },
+    "after-effects": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/servers/after-effects/index.js"] }
+  }
+}

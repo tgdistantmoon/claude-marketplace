@@ -1,0 +1,12 @@
+{
+  "extraKnownMarketplaces": {
+    "distantmoon": {
+      "source": { "source": "github", "repo": "{{githubRepo}}" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "adobe-bridges@distantmoon": true,
+    "book-plates@distantmoon": true
+  }
+}
