@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Getting Started with Claude: Lecture Edits</title>
+<style>
+  @page { size: Letter; margin: 0.8in 0.85in 0.8in 0.85in; }
+  :root { --ink:#1f2328; --muted:#5b6470; --accent:#8a5a2b; --rule:#e2ddd5; --soft:#f7f4ef; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 26pt; font-weight: normal; margin: 0 0 4pt; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 16pt; font-weight: normal; color: var(--accent); margin: 22pt 0 6pt; padding-bottom: 3pt; border-bottom: 1px solid var(--rule); break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  .lede { font-size: 12pt; color: var(--muted); margin-bottom: 16pt; }
+  .cover { border-left: 4px solid var(--accent); padding: 4pt 0 4pt 14pt; margin-bottom: 18pt; }
+  .box { background: var(--soft); border: 1px solid var(--rule); border-radius: 6px; padding: 9pt 12pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .box h3 { margin-top: 0; }
+  .say { font-family: Georgia, serif; font-style: italic; color: #3b3326; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.8pt; break-inside: auto; }
+  th { text-align: left; font-weight: 600; border-bottom: 1.5px solid var(--ink); padding: 4pt 6pt; }
+  td { border-bottom: 1px solid var(--rule); padding: 3pt 6pt; vertical-align: top; }
+  tr { break-inside: avoid; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  code { font-family: Menlo, monospace; font-size: 9pt; background: var(--soft); padding: 0 3pt; border-radius: 3px; }
+  .ex { margin: 4pt 0 9pt; break-inside: avoid; }
+  .ex .you { display:block; font-family: Georgia, serif; font-style: italic; }
+  .ex .why { display:block; color: var(--muted); font-size: 9.6pt; }
+  .two { columns: 2; column-gap: 22pt; }
+  .two li { break-inside: avoid; }
+  .page { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Getting Started with Claude</h1>
+  <div class="lede">A plain guide for editors on Hillsdale lecture edits: how to set it up, what it does, and how to talk to it.</div>
+</div>
+
+<h2>What Claude is</h2>
+<p>Claude is an assistant that works in your Premiere project while you edit. You talk to it in plain English in a chat panel inside VS Code. It reads your timeline, runs small scripts inside Premiere through a panel called <b>Claude Runner</b>, and tells you what it did.</p>
+<p>It handles the slow, fiddly work:</p>
+<ul>
+  <li>Finding every quote the professor reads, and putting the book's exact words on screen in the house style.</li>
+  <li>Finding public-domain paintings that match what he's saying, and laying them in with the paper and adjustment layers.</li>
+  <li>Looping a music bed and nudging image cuts onto the beat.</li>
+  <li>Writing the attribution list for the copyright directory.</li>
+</ul>
+<p><b>You stay the editor.</b> Claude proposes, you decide. It never deletes project items, never touches your sample overlay, and asks before anything big.</p>
+
+<h2>First day: setup (about 20 minutes)</h2>
+<p class="small">Do steps 1–4 once per Mac, step 5 once per course, and steps 6–11 once per Mac (Claude re-checks them on every new course).</p>
+<h3>Install the apps</h3>
+<ol>
+  <li><b>Install</b> Premiere Pro (2025 or newer) and <b>VS Code</b>. In VS Code, open the Extensions panel (the four-squares icon on the left), search <b>Claude Code</b>, click Install, and sign in to Claude when it asks. If macOS asks to install the <b>Command Line Tools</b> (for <code>python3</code>), click Install.</li>
+  <li><b>Install the Adobe ExtendScript Debugger.</b> In VS Code's Extensions panel, search <b>ExtendScript Debugger</b> and install the one by <b>Adobe</b>. It lets VS Code run Claude's <code>.jsx</code> scripts straight in Premiere. This is the backup route if the Runner panel is closed, and it's how you run a script by hand: open the <code>.jsx</code>, pick <b>Adobe Premiere Pro 20xx</b> as the target at the bottom of the window, and press Run.</li>
+</ol>
+<h3>Get the kit from the team marketplace</h3>
+<ol start="3">
+  <li><b>Sign in to GitHub.</b> Accept the invite to <code>tgdistantmoon/claude-marketplace</code> (ask to be added if you don't have one), then sign in to GitHub on your Mac. The easy way is to install <b>GitHub Desktop</b> and sign in.</li>
+  <li><b>Add the marketplace and install the kit.</b> In the Claude panel, type <code>/plugins</code> → <b>Marketplaces</b> → add <code>tgdistantmoon/claude-marketplace</code>. Then go to <b>Plugins</b> → <b>lecture-kit</b> → <b>Install</b> → "Install for you".</li>
+  <li><b>Make the course's kit folder and open it in VS Code.</b> Make an empty folder for the course on the server (e.g. <code>03_VFX/Text Overlays</code>). In VS Code choose <b>File → Open Folder…</b>, select that folder and click <b>Open</b> (click "Yes, I trust the authors" if asked). The folder name now shows at the top of VS Code's Explorer sidebar. Open the Claude panel and type <code>/lecture-kit:setup</code>. Claude copies the kit in and runs the Mac checks below. <span class="small">(Without the marketplace you can still copy the <b>Claude Lecture Kit</b> folder there and type <span class="say">set up</span>.)</span></li>
+</ol>
+<h3>What setup turns on (Claude does these, you approve)</h3>
+<ol start="6">
+  <li><b>Adobe debug mode (unsigned panels).</b> The Claude Runner panel isn't signed by Adobe, so Premiere hides it unless <b>PlayerDebugMode</b> is on. Setup turns it on for you. If Claude says it was blocked, paste this into Terminal (Applications → Utilities) and press Return:<br>
+    <code>for v in 9 10 11 12 13 14; do defaults write com.adobe.CSXS.$v PlayerDebugMode 1; done</code><br>
+    Premiere only reads this setting when it starts, so restart Premiere afterwards (step 9).</li>
+  <li><b>Allow three permissions</b> if Claude says they're missing (System Settings → Privacy &amp; Security):
+    <ul>
+      <li><b>Accessibility</b>: turn on Visual Studio Code. This lets Claude use Premiere's menus.</li>
+      <li><b>Screen Recording</b>: turn on Visual Studio Code. This lets Claude find the Program Monitor.</li>
+      <li><b>Automation</b>: the first time Claude uses a menu, macOS asks "Visual Studio Code wants to control System Events / Adobe Premiere Pro". Click <b>Allow</b>. If you clicked Don't Allow, turn both on under Automation → Visual Studio Code.</li>
+    </ul>
+    Then <b>quit and reopen VS Code</b> (permissions only apply after a restart).</li>
+  <li><b>Runner panel.</b> Setup installs a panel made for this folder, named <b>Claude Runner – &lt;folder name&gt;</b>.</li>
+  <li><b>Restart Premiere</b>, open your project, and go to <b>Window → Extensions → Claude Runner – &lt;folder name&gt;</b>. Dock the panel and leave it open; Premiere remembers it. If it isn't in the list, debug mode (step 6) didn't take: run the Terminal line and restart Premiere again. Claude checks that the panel answers; when it says it's alive, the Runner is ready.</li>
+  <li><b>Install the MCP Bridge.</b> This second connection lets Claude read and edit Premiere directly. In the Claude panel, type:<br>
+    <span class="say">install the MCP Bridge from https://github.com/hetpatel-11/adobe_premiere_pro_mcp</span><br>
+    Claude installs it, including <b>Node.js</b> if it's missing, and connects it to itself. It may ask you to approve a command or type your Mac password.</li>
+  <li><b>Restart Premiere</b> again, then open <b>Window → Extensions → MCP Bridge (CEP)</b>. Click <b>Start Bridge</b>, then <b>Test Connection</b>. Dock it next to the Claude Runner panel and leave both open. Then <b>quit and reopen VS Code</b> and tell Claude <span class="say">check the bridge</span>. When it confirms both connections, you're ready.</li>
+</ol>
+<div class="box"><h3>Setup checklist</h3>
+<ul class="two">
+  <li>Premiere 2025+, VS Code, Claude Code</li>
+  <li>ExtendScript Debugger (Adobe)</li>
+  <li>GitHub sign-in + marketplace + lecture-kit</li>
+  <li>Adobe debug mode on (PlayerDebugMode)</li>
+  <li>Accessibility, Screen Recording, Automation</li>
+  <li>Kit folder opened in VS Code (File → Open Folder)</li>
+  <li>Claude Runner panel open in Premiere</li>
+  <li>Templates in the edit (sample overlay first)</li>
+  <li>Node.js + MCP Bridge (CEP) started</li>
+  <li>VS Code and Premiere restarted after all of it</li>
+</ul></div>
+
+<div class="box"><h3>Every time you work: open the kit folder in VS Code first</h3>
+<p>Claude only knows the lecture tools, house rules and your course's history when <b>the course's kit folder</b> is the folder open in VS Code. Not your home folder, not the Premiere project folder, not a single file.</p>
+<ol>
+  <li>Open VS Code. If the Explorer sidebar doesn't show the kit folder's name (e.g. <b>TEXT OVERLAYS</b>) with <code>CLAUDE.md</code>, <code>scripts</code> and <code>runner</code> inside, choose <b>File → Open Folder…</b> and pick it. <b>File → Open Recent</b> brings it back in one click next time.</li>
+  <li>Open the Claude panel (the Claude icon at the top right of the editor, or the sidebar) and start a new chat.</li>
+  <li>In Premiere, open the lecture project with the <b>Claude Runner</b> and <b>MCP Bridge (CEP)</b> panels open.</li>
+</ol>
+<p class="small">If Claude doesn't recognise "set up" or "start the lecture", or says it can't find <code>runner/</code>, the wrong folder is open.</p>
+</div>
+
+<h2>Starting a lecture</h2>
+<ol>
+  <li><b>Transcript:</b> in Premiere's Text panel, transcribe the edited sequence and export it as a text file with timecodes. Save it into <code>transcripts/</code> with the sequence's name.</li>
+  <li><b>Books:</b> put the book(s) he reads from into <code>Books/</code>, in the <b>same edition and translation</b> he reads.</li>
+  <li><b>Templates:</b> set up the examples Claude copies (next section). At least the <b>sample overlay</b> at the end of the edit.</li>
+  <li>Open the lecture sequence and type <span class="say">start the lecture</span>. Claude finds the quotes and shows you the list and the on-screen text to <b>proofread before it builds anything</b>.</li>
+</ol>
+
+<h2>Templates: build one by hand, Claude copies it</h2>
+<p>Claude doesn't design looks. It copies an example you built, exactly, onto every spot that needs it. So for each kind of thing it builds, give it <b>one good example in the edit</b> and tell it where that example is. Set these up at the start of each lecture:</p>
+<table>
+  <tr><th>Template</th><th>What you make</th><th>What Claude does with it</th></tr>
+  <tr><td>Sample overlay</td><td>One finished quote overlay at the <b>end of the edit</b>, after the lecture: V10 text scaling, V11 background plate, V12 border, V13/V14 text nest. If quotes run long, also a multi-card sample.</td><td>Copies the whole stack for every quote, then fits the timing, text and background to each one. It never edits the sample itself.</td></tr>
+  <tr><td>Attribution line</td><td>Style the author/title line (V8 in the text nest) on <b>one</b> quote card per book by hand, e.g. <i>Montesquieu,</i> + the book title in gold italic small caps.</td><td>Copies that styled line to every other card from the same book. Claude can't type mixed styles itself, so this step needs you once per book.</td></tr>
+  <tr><td>Archival image look</td><td>One still on V4 with its <b>paper texture on V5</b> and <b>adjustment layer on V6</b>. A short one (about 5 s) works best. Tell Claude its timecode.</td><td>Pastes that V5/V6 pair onto every new still it places. V7 zoom stays yours.</td></tr>
+  <tr><td>Rack focus</td><td>One "Adjustment Layer – Rack Focus" clip (blur 0 → 70 → 0) on its track.</td><td>Copies it onto cuts that need a soft join.</td></tr>
+  <tr><td>Music bed</td><td>The song on A2 and the end tag where it belongs.</td><td>Loops the song to the tag and offers beat-timed cut nudges.</td></tr>
+  <tr><td>Credits doc</td><td>If the copyright directory wants a set format, drop one finished example in <code>10_Credits/</code>.</td><td>Writes each lecture's image attributions (<code>.md</code> + <code>.csv</code>) in that format.</td></tr>
+</table>
+<p><b>How to tell Claude:</b> <span class="say">"the sample overlay is at 1:02:10"</span>, <span class="say">"I styled the attribution on L2 20, copy it to the rest"</span>, <span class="say">"use the V5/V6 pair at 7:40 as the template for the stills."</span> If you move or trim a template, say so, because Claude finds it by its position.</p>
+<p><b>A new kind of template</b> (a new lower third, a list card, a new series look): build one by hand, then say <span class="say">"use this as the template for … and add it to the house rules."</span> Claude records it in <code>CLAUDE.md</code> and <code>PROCESSES.md</code>, so every editor's Claude knows how to copy it. For a new quote-card style, say <span class="say">measure the template</span>.</p>
+
+<h2>A normal working day</h2>
+<p>Most of the work is a <b>watch-through</b>. Play the edit, and when something bothers you, send Claude a short note with the timecode. Claude fixes it, renders a frame to check, and tells you what it did and why. Then keep watching.</p>
+<div class="box">
+  <h3>Your setup while working</h3>
+  <ul>
+    <li>Premiere open on the lecture project, with the <b>Claude Runner</b> and <b>MCP Bridge (CEP)</b> panels open.</li>
+    <li>VS Code open on the <b>kit folder</b> (File → Open Folder / Open Recent), with the Claude chat panel.</li>
+    <li>Only the lecture's project open in Premiere. Claude checks this and stops if another project is in front.</li>
+    <li><b>Save often</b> (Cmd+S). Claude can't save your project for you.</li>
+  </ul>
+</div>
+
+<h2>How to talk to Claude</h2>
+<p>Talk to it like a sharp assistant editor sitting next to you. Short notes are fine and typos are fine. These habits work best, and the examples are real notes from the Montesquieu course.</p>
+
+<h3>1. Give a timecode and what's wrong</h3>
+<div class="ex"><span class="you">"awkward cut at 44:49:16"</span><span class="why">Claude looks at the cut, reads what he's saying there, and covers it with a fitting image.</span></div>
+<div class="ex"><span class="you">"at 33:19:08 there's just one picture. I think we could fill it with 3 about what he's talking about. The one there has cowboy-looking guys and I think he's talking about English commerce."</span><span class="why">The more you say about why it's wrong, the better the fix.</span></div>
+
+<h3>2. It's fine not to know why</h3>
+<div class="ex"><span class="you">"let's go look back at 43:40, these aren't working for me, not sure why"</span><span class="why">Claude works out the reason (here: science paintings over talk about England's constitution) and proposes options.</span></div>
+
+<h3>3. Ask "why"</h3>
+<div class="ex"><span class="you">"why did we pick the three pictures at 31:50:16?"</span><span class="why">Claude explains each pick against his words. Then you can steer: <i>"2 should be opulence and 3 should be ruin, 1 is fine."</i></span></div>
+
+<h3>4. Give the reason behind a note, and it becomes a rule</h3>
+<div class="ex"><span class="you">"we usually don't do documents like that, they don't offer a lot to a viewer… it needs to be visually actionable for someone who is just learning these things"</span><span class="why">Claude fixed that spot <b>and</b> now avoids documents and unknown portraits everywhere. To make a rule apply to every editor, add: <i>"add that to the house rules."</i></span></div>
+
+<h3>5. Remind it of a rule</h3>
+<div class="ex"><span class="you">"let's not forget the no single picture rule"</span><span class="why">Claude fixes the miss and records it so it doesn't happen again.</span></div>
+
+<h3>6. Tell it what you changed yourself</h3>
+<div class="ex"><span class="you">"I downloaded and put in the 4th picture under the fade, so all good there"</span><span class="why">Claude re-checks the timeline before acting, so it won't undo your work.</span></div>
+<div class="ex"><span class="you">"ok I did it myself"</span><span class="why">If a paste fails and you fix it by hand, just say so.</span></div>
+
+<h3>7. Tell it when you're busy</h3>
+<div class="ex"><span class="you">"let me know if you take over again, going to do something in the browser for work"</span><span class="why">Claude asks before any step that takes over the keyboard and mouse. Reply <i>"yeah"</i> when you're ready, or <i>"you can swap whenever, getting more coffee."</i></span></div>
+
+<h3>8. Ask for its opinion</h3>
+<div class="ex"><span class="you">"do we feel showing America here is a good thing, even though Montesquieu wrote about England, France, Rome and Carthage?"</span><span class="why">You'll get a straight recommendation with reasons. Disagree freely.</span></div>
+
+<h3>9. Say when it's right</h3>
+<div class="ex"><span class="you">"they all look great, let's delete the markers"</span><span class="why">Confirming what worked matters as much as correcting what didn't.</span></div>
+
+<h3>10. Big asks are fine</h3>
+<div class="ex"><span class="you">"go through the image beds and find moments the images could be shifted to cut on major beats in the music… let me know if that makes sense"</span><span class="why">Claude says how it reads the request, does a suggestions pass first, and changes nothing until you pick.</span></div>
+
+<h2>"Hands off" moments</h2>
+<p>Pasting text and paste-copying layers uses Premiere's menus, as if someone were clicking for you. Claude says <b>"hands off"</b> before these and tells you when it's done. During that minute or two, don't click or type in Premiere.</p>
+<p>Everything else (placing images, moving cuts, reading the timeline, rendering check frames) runs quietly in the background, and you can keep working.</p>
+
+<h2>What Claude won't do</h2>
+<ul class="two">
+  <li>Delete project items. It may remove a clip from the timeline when asked, but the item stays in the bin.</li>
+  <li>Touch your sample overlay.</li>
+  <li>Use your Artvee or other logins. It sends you links to download.</li>
+  <li>Download pirated books.</li>
+  <li>Change your V7 zoom or V9 camera-punch layer without asking.</li>
+  <li>Save your project. That's on you: Cmd+S.</li>
+  <li>Work in the wrong project. It checks first.</li>
+  <li>Use images that aren't public domain.</li>
+</ul>
+
+<h2>Cheat sheet</h2>
+<p>The third column says whether Premiere has to be open.</p>
+<table>
+  <tr><th>Say</th><th>What happens</th><th>Premiere?</th></tr>
+  <tr><td>/lecture-kit:setup</td><td>Puts the kit in a new course folder and sets up this Mac.</td><td>Restart after</td></tr>
+  <tr><td>/lecture-kit:update</td><td>Brings a course folder's scripts up to the newest kit. Keeps your lecture files.</td><td>No</td></tr>
+  <tr><td>set up</td><td>One-time setup on a new Mac (in a kit folder).</td><td>Restart after</td></tr>
+  <tr><td>install the MCP Bridge from …</td><td>Installs and connects the Premiere MCP Bridge (one time, after setup).</td><td>Restart after</td></tr>
+  <tr><td>check the bridge</td><td>Confirms Claude can reach Premiere through both panels.</td><td>Yes</td></tr>
+  <tr><td>start the lecture</td><td>Finds the quotes, shows them for proofreading, then builds all the overlays.</td><td>Yes</td></tr>
+  <tr><td>find sources</td><td>Checks every quote against the books: ✅ exact, 🔶 close, ⚠ unverified.</td><td>No</td></tr>
+  <tr><td>awkward cut at …</td><td>Covers a jump cut with matching archival images.</td><td>Yes</td></tr>
+  <tr><td>fill … with images of …</td><td>Lays in stills for a stretch, with the paper and adjustment layers.</td><td>Yes</td></tr>
+  <tr><td>why did we pick these?</td><td>Explains each pick against his words, then proposes better ones if you want.</td><td>No</td></tr>
+  <tr><td>anything on Artvee?</td><td>Sends you Artvee links to download into the course's archival folder.</td><td>No</td></tr>
+  <tr><td>fix the background zoom on L3 20</td><td>Re-keys a card's background zoom after you retime it.</td><td>Yes</td></tr>
+  <tr><td>fix the markers</td><td>Fixes the overlays you marked, keeping your timing.</td><td>Yes</td></tr>
+  <tr><td>split this card at …</td><td>Splits a card at a punctuation mark you name.</td><td>Yes</td></tr>
+  <tr><td>re-break this card</td><td>Re-breaks card text into sense lines (aim for 4; no break at every comma).</td><td>Yes</td></tr>
+  <tr><td>measure the template</td><td>For a new series whose cards look different: measures the new style.</td><td>Yes</td></tr>
+  <tr><td>loop the music to the end</td><td>Loops your song through the lecture, crossfading into the end tag.</td><td>Yes</td></tr>
+  <tr><td>cut images on the music</td><td>Suggests cut nudges onto the beat and marks each move for review.</td><td>Yes</td></tr>
+  <tr><td>make the attributions doc</td><td>Lists every image with its public-domain page in <code>10_Credits/</code>.</td><td>No (save first)</td></tr>
+  <tr><td>copy the attribution from … to the rest</td><td>Copies your hand-styled author/title line to the other cards from that book.</td><td>Yes</td></tr>
+  <tr><td>use this as the template for …</td><td>Learns a new look you built by hand and adds it to the house rules.</td><td>Yes</td></tr>
+  <tr><td>tidy up</td><td>Closes the nest tabs.</td><td>Yes</td></tr>
+  <tr><td>pop check</td><td>At the end, lists camera-punch pops. Reports only.</td><td>Yes</td></tr>
+</table>
+
+<h2>If something goes wrong</h2>
+<table>
+  <tr><th>You see</th><th>Do this</th></tr>
+  <tr><td>Claude says the runner isn't answering</td><td>In Premiere, reopen Window → Extensions → Claude Runner. Then say <i>"runners are on."</i></td></tr>
+  <tr><td>Claude says the MCP Bridge isn't connected</td><td>In Premiere, open Window → Extensions → MCP Bridge (CEP) and click Start Bridge. If that doesn't fix it, click Run Diagnostics and tell Claude what it says.</td></tr>
+  <tr><td>A paste failed or Paste is greyed out</td><td>Bring Premiere to the front, close any dialog, click once on the timeline, and tell Claude to retry. Or paste it yourself and say <i>"I did it myself."</i></td></tr>
+  <tr><td>"Another project is open"</td><td>Bring the lecture's project to the front in Premiere.</td></tr>
+  <tr><td>A change doesn't look right</td><td>Say what you see and where. Claude renders a frame to check, and you can always Cmd+Z in Premiere.</td></tr>
+  <tr><td>The Runner panel isn't in Window → Extensions</td><td>Adobe debug mode is off. Run the Terminal line from setup step 6, then quit and reopen Premiere.</td></tr>
+  <tr><td>"Not authorized to send Apple events"</td><td>System Settings → Privacy &amp; Security → Automation → Visual Studio Code: turn on System Events and Premiere Pro. Reopen VS Code.</td></tr>
+  <tr><td>A new computer or editor</td><td>Open the course's kit folder and type <code>/lecture-kit:setup</code> (or say <i>"set up."</i>). Claude reads <code>PROCESSES.md</code> → "Start here."</td></tr>
+</table>
+
+<h2>What's in the kit folder</h2>
+<table>
+  <tr><th>Folder</th><th>What's in it</th></tr>
+  <tr><td>Books/</td><td>The books he reads from (PDF or TXT). <b>You add these.</b> Its README explains how.</td></tr>
+  <tr><td>transcripts/</td><td>The timecoded transcript of each lecture sequence. <b>You add these.</b> Its README explains how.</td></tr>
+  <tr><td>GETTING STARTED/</td><td>This guide (the green folder).</td></tr>
+  <tr><td>config/</td><td>Settings for the lecture in progress. Claude writes these.</td></tr>
+  <tr><td>quotes/</td><td>Quote-finding and card-text tools. Each lecture's quote lists are saved here too.</td></tr>
+  <tr><td>scripts/</td><td>The Premiere scripts Claude runs through the Runner panel.</td></tr>
+  <tr><td>runner/, runner-panel/, setup/</td><td>The connection between Claude and Premiere.</td></tr>
+  <tr><td>tools/</td><td>Image search and music tools.</td></tr>
+  <tr><td>templates/</td><td>The quote-card house style.</td></tr>
+  <tr><td>inspection/</td><td>Frames Claude renders to check its work. These can get big; it's safe to empty this folder between lectures.</td></tr>
+  <tr><td>CLAUDE.md</td><td>Claude's standing instructions and the team's house rules.</td></tr>
+  <tr><td>PROCESSES.md</td><td>Every step, setting and gotcha Claude has learned.</td></tr>
+</table>
+<p>Leave the other folders alone. You only ever add files to <code>Books/</code> and <code>transcripts/</code>.</p>
+
+<p class="small">Everything Claude has learned lives in two files in the kit: <code>CLAUDE.md</code> (house rules) and <code>PROCESSES.md</code> (every step and gotcha). They travel with the folder, so every editor starts with the team's experience.</p>
+</body>
+</html>

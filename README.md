@@ -6,6 +6,7 @@ Our team's Claude Code plugins. Install once per computer; updates arrive automa
 |---|---|
 | **adobe-bridges** | Lets Claude control Photoshop, Premiere Pro and After Effects. Needed by the other plugins. |
 | **book-plates** | Prints images onto filmed book pages for course B-roll (B-Roll master, selects, compositing, Premiere placement). |
+| **lecture-kit** | Lecture edits in Premiere: quote text overlays from the source books, archival images, music bed, image attributions. Guide: `plugins/lecture-kit/kit/GETTING STARTED/`. |
 
 ## Install (once per computer)
 1. Make sure you can see this repo on GitHub in your browser (ask to be added if not), and that GitHub is signed in on your Mac.
@@ -31,6 +32,12 @@ Our team's Claude Code plugins. Install once per computer; updates arrive automa
 | `/adobe-bridges:setup` | Fixes the connection when an Adobe app stops responding to Claude |
 
 Example: `/book-plates:selects-and-comp HOC_NAR01_L10_PIC-LOCK_1.0 V9 V10`
+
+### Lecture kit
+Install **lecture-kit** from the Plugins tab, make an empty folder for the course, open it in VS Code (File > Open Folder…) and type
+**`/lecture-kit:setup`**. Claude copies the kit in and sets up the Mac. Always open that folder in VS Code before working. Then say
+**"start the lecture"**. `/lecture-kit:update` brings an older course folder up to date. The editor guide is
+`GETTING STARTED/Getting Started with Claude.pdf` inside the course folder.
 
 ## Changing a plugin (maintainers)
 1. Edit the files under `plugins/<name>/`.

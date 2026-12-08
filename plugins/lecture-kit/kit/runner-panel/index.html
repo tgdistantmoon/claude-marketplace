@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>__NAME__</title>
+<style>
+  body { background:#232323; color:#c8c8c8; font:12px -apple-system, Helvetica, sans-serif; margin:8px; }
+  #status { margin-bottom:6px; }
+  #status b { color:#7fd17f; }
+  #log { white-space:pre-wrap; font:11px Menlo, monospace; color:#9a9a9a; }
+  .err { color:#e07a7a; }
+</style>
+</head>
+<body>
+<div id="status">Starting…</div>
+<div id="log"></div>
+<script>
+/*
+ * Claude Script Runner
+ * Watches <project>/runner/queue for .jsx files, runs each one in Premiere
+ * (ExtendScript), and writes the result to <project>/runner/done/<name>.result.txt.
+ * Only files in that one queue folder are run.
+ */
+var fs = require('fs'), path = require('path');
+var ROOT = "__ROOT__";   // filled in by setup/setup.sh for each project
+var Q = ROOT + "/queue", RUN = ROOT + "/running", DONE = ROOT + "/done";
+[ROOT, Q, RUN, DONE].forEach(function (d) { try { fs.mkdirSync(d, { recursive: true }); } catch (e) {} });
+
+var busy = false, lines = [];
+function log(s, isErr) {
+  lines.unshift((isErr ? '<span class="err">' : '<span>') + new Date().toLocaleTimeString() + '  ' +
+                s.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>');
+  lines = lines.slice(0, 40);
+  document.getElementById('log').innerHTML = lines.join('\n');
+}
+function setStatus(s) { document.getElementById('status').innerHTML = s; }
+
+function tick() {
+  try { fs.writeFileSync(ROOT + "/heartbeat.txt", new Date().toISOString() + (busy ? " busy" : " idle")); } catch (e) {}
+  if (busy) return;
+  var files;
+  try { files = fs.readdirSync(Q).filter(function (f) { return /\.jsx$/i.test(f); }).sort(); } catch (e) { return; }
+  if (!files.length) { setStatus('<b>●</b> Watching runner/queue'); return; }
+
+  var f = files[0], dst = path.join(RUN, f);
+  try { fs.renameSync(path.join(Q, f), dst); } catch (e) { log('Could not claim ' + f + ': ' + e, true); return; }
+  busy = true;
+  var t0 = Date.now();
+  setStatus('Running ' + f + '…');
+  var code = '(function(){try{var r=$.evalFile(new File(' + JSON.stringify(dst) + '));' +
+             'return "OK\\n"+(r===undefined?"":String(r));}' +
+             'catch(e){return "ERROR (line "+e.line+"): "+e.toString();}})()';
+  window.__adobe_cep__.evalScript(code, function (res) {
+    var ok = typeof res === 'string' && res.indexOf('OK') === 0;
+    var out = 'job: ' + f + '\nfinished: ' + new Date().toISOString() + '\nms: ' + (Date.now() - t0) + '\n\n' + res + '\n';
+    try { fs.writeFileSync(path.join(DONE, f.replace(/\.jsx$/i, '.result.txt')), out); } catch (e) {}
+    try { fs.renameSync(dst, path.join(DONE, f)); } catch (e) {}
+    log(f + (ok ? ' done' : ' FAILED: ' + res), !ok);
+    busy = false;
+  });
+}
+setInterval(tick, 1000);
+log('Runner loaded');
+</script>
+</body>
+</html>

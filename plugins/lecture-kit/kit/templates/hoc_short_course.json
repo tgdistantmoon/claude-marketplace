@@ -1,0 +1,42 @@
+{
+ "name": "Hillsdale Online Courses: short-course quote overlay (measured on HOC_MON01 Lecture 2, 2026-12-02)",
+ "how_measured": "See PROCESSES.md: 'Measuring a new template'. Every value below was measured from renders of the sample overlay, never guessed.",
+ "fps": 23.976,
+ "frame": [3840, 2160],
+ "tracks": {"first": 6, "last": 10, "adjustment": 6, "background": 7, "border": 8, "text": [9, 10]},
+ "stack": {
+  "length": 1378, "text_offset": 59, "bg_offset": 81,
+  "text_sharp": 235, "first_out_key": 1169,
+  "quiet_from": 310, "quiet_to": 1146, "shrink_cut_max": 1165, "default_grow_cut": 700,
+  "out_keys_before_end": {"text": 209, "border": 195, "background": 200, "adjustment": 187}
+ },
+ "background_zoom": {"from": 125, "to": 100, "frames": 1399, "constant_speed": true, "uniform_scale": true,
+                     "nest_zoom_layer": "V10 adjustment layer Transform / Scale Height (moved onto the BG clip)"},
+ "text_nest": {
+  "attribution_layer": "V8",
+  "leftover_layers": ["V2", "V3", "V7"],
+  "cards": {
+   "V4": {"role": "first",  "on_from_clip": 0, "off_start": 520, "off_end": 614, "fade_out_keys": "Opacity 100->0, blur Amount 0->5 over [T-94, T]"},
+   "V5": {"role": "middle", "on_visible": 250, "on_full": 303, "off_start": 576, "off_end": 620, "static_slip": 310, "disabled_in_template": true},
+   "V6": {"role": "last",   "on_visible": 150, "on_full": 222, "single_card_slip": 240, "fade_in_keys": "Opacity 0->100 over [T-62, T+72], blur 5->0 over [T-32, T+72]"},
+   "V9": {"role": "second middle", "made_by": "copy of V5 (Edit > Copy/Paste inside the nest)"}
+  }
+ },
+ "text": {
+  "quote_marks": false, "attribution_keeps_quote_marks": true,
+  "center_rule_row": 1052, "line_pitch": 117,
+  "tall_card_lines": 6, "tall_card_drop": 117,
+  "max_lines_per_card": 7,
+  "box_width_px": 2700, "max_est_line_px": 2660,
+  "px_model": {"space": 0.25, "narrow": 0.30, "normal": 0.50, "caps": 0.68, "wide": 0.80, "ellipsis": 0.90, "scale": 103.6,
+               "narrow_chars": "iljtfr.,;:'’!|", "wide_chars": "mwMW—"},
+  "min_last_line_words": 4, "min_last_line_fraction_of_first": 0.40,
+  "comma_break_rule": true,
+  "min_readable_frames_last_card": 64
+ },
+ "reference_cards": {
+  "L2 03": ["…in Carthage everything the public could give to individuals", "was for sale, and all service rendered by individuals", "was paid for by the public."],
+  "L2 04": ["The advantage of a free state is that there are no favorites in", "it. But when that is not the case — when it is necessary to", "line the pockets of the friends and relatives,", "not of a prince, but of all those who participate in the", "government — all is lost."],
+  "L2 18": ["And the generals, who disposed of armies and kingdoms,", "sensed their own strength and could obey no longer. The", "soldiers then began to recognize no one but their general, to", "base all their hopes on him, and to feel more remote from the", "city. They were no longer the soldiers of the republic but", "those of Sulla, Marius, Pompey, and Caesar."]
+ }
+}
