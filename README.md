@@ -11,7 +11,7 @@ Our team's Claude Code plugins. Install once per computer; updates arrive automa
 1. Make sure you can see this repo on GitHub in your browser (ask to be added if not), and that GitHub is signed in on your Mac.
    The easy way: install GitHub Desktop and sign in, or run `gh auth login` in Terminal.
 2. In VS Code, open the Claude panel and type **`/plugins`**.
-3. **Marketplaces** tab → add `{{githubRepo}}`.
+3. **Marketplaces** tab → add `tgdistantmoon/claude-marketplace` (or in Terminal: `claude plugin marketplace add tgdistantmoon/claude-marketplace`).
 4. **Plugins** tab → **book-plates** → **Install** → "Install for you" (adobe-bridges comes with it).
 5. Type **`/adobe-bridges:setup`**. Claude checks Photoshop and Premiere and walks you through anything missing (the Premiere panel,
    a macOS permission).

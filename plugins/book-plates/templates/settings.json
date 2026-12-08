@@ -1,7 +1,7 @@
 {
   "extraKnownMarketplaces": {
     "distantmoon": {
-      "source": { "source": "github", "repo": "{{githubRepo}}" },
+      "source": { "source": "github", "repo": "tgdistantmoon/claude-marketplace" },
       "autoUpdate": true
     }
   },
