@@ -1,5 +1,5 @@
 /* 18_export_nest_frames.jsx — exports still PNGs of a nest at given frames (to inspection/frames/), then re-opens the lecture timeline.
-   ARGS {name, frames:[...], back:"<lecture sequence>"} . Changes nothing in the project. */
+   ARGS {name, frames:[...], back:"HOC_MON01_L02_ROUGH-CUT_1.1"} . Changes nothing in the project. */
 (function () {
     app.enableQE();
     var nest = null, back = null;

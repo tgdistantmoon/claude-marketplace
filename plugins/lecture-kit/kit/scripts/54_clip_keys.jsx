@@ -1,9 +1,10 @@
-/* 54_clip_keys.jsx — READ-ONLY. ARGS {seq, from, to, tracks:[0-based…]}
+/* 54_clip_keys.jsx — READ-ONLY. ARGS {seq, from, to, tracks:[0-based…], project (optional: another open project)}
    Every clip on those tracks overlapping [from, to] (timeline frames): range, in point, disabled flag, and each animated
    parameter's keys as timeline frames=value. Static non-default values of Motion/Transform/Opacity are listed too. */
 (function () {
+    var P = app.project; if (ARGS.project) for (var _p = 0; _p < app.projects.numProjects; _p++) if (app.projects[_p].name.indexOf(ARGS.project) === 0) P = app.projects[_p];
     var a = ARGS, seq = null, i, o = [];
-    for (i = 0; i < app.project.sequences.numSequences; i++) if (app.project.sequences[i].name === a.seq) seq = app.project.sequences[i];
+    for (i = 0; i < P.sequences.numSequences; i++) if (P.sequences[i].name === a.seq) seq = P.sequences[i];
     if (!seq) throw new Error("sequence not found");
     var tpf = Number(seq.timebase);
     function F(t) { return Math.round(Number(t.ticks) / tpf); }

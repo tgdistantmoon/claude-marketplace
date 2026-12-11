@@ -1,6 +1,6 @@
 {
   "name": "lecture-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Claude Lecture Kit for Premiere Pro lecture edits: quote text overlays from the source books in the house style, public-domain archival images with the paper/adjustment stack, music bed, image attributions. /lecture-kit:setup puts the kit in a course folder.",
   "author": { "name": "Distant Moon" },
   "keywords": ["premiere", "text-overlays", "quotes", "archival", "lecture"]

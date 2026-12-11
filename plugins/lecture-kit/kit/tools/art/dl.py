@@ -1,6 +1,6 @@
 import json, os, sys, time, re, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from wm import api, UA, strip
-DEST = os.environ.get("ART_DEST") or sys.exit("set ART_DEST to the lecture's archival wiki folder, e.g. <course>/06_Archival/L01/wiki")
+DEST = os.environ.get("ART_DEST", "/Volumes/TARS/00_Projects/Hillsdale/Online Courses/HOC_MON01 (Montisque)/06_Archival/L02/wiki")
 R = json.load(open("final_resolved.json")); log = []
 for area, ts in R.items():
     for t in ts:

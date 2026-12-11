@@ -22,4 +22,4 @@ for k, a in A.items():
     for t, u, s, note in AV.get(k, []): o.append(f"- Artvee: [{t}]({u}) — {s} — {note}")
     per = a["secs"] / max(1, len(rows))
     o.append(f"- Wikimedia picks alone: about {per:.1f} s each" + ("  ⚠ under 6 s each" if per < 6 else "")); o.append("")
-open(__import__("os").environ.get("ART_PICKS", "art_picks.md"), "w").write("\n".join(o)); print("written")
+open("/Volumes/TARS/00_Projects/Hillsdale/Online Courses/HOC_MON01 (Montisque)/06_Archival/L02/L02_art_picks.md", "w").write("\n".join(o)); print("written")

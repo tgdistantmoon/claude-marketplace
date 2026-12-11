@@ -48,7 +48,7 @@
         for (t = 0; t < T.length; t++) { var tk = vt[T[t] - 1], cl = null;
             for (i = 0; i < tk.clips.numItems; i++) if (F(tk.clips[i].start) === a.start) cl = tk.clips[i];
             if (!cl) { r.push("V" + T[t] + " MISSING at " + a.start); continue; }
-            if (!/Adjustment Layer|paper/i.test(cl.name)) { r.push("V" + T[t] + " REFUSED (not a still/adjustment layer): " + cl.name); continue; }
+            if (!(/Adjustment Layer|paper/i.test(cl.name) || cl.name === "ZOOM")) { r.push("V" + T[t] + " REFUSED (not a still/adjustment layer): " + cl.name); continue; }
             var x = new Time(); x.ticks = String(Math.round(a.end * tpf)); cl.end = x; r.push("V" + T[t] + " " + F(cl.start) + "-" + F(cl.end)); }
         return r.join(" | ");
     }

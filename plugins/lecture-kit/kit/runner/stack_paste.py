@@ -9,7 +9,7 @@ Hands off while it runs (menu automation).
 import json, os, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-SEQ = os.environ.get("SEQ") or json.load(open(ROOT / "config" / "lecture.json"))["sequence"]; MENU = str(ROOT / "runner" / "menu.sh")
+SEQ = os.environ.get("SEQ", "HOC_MON01_L02_ROUGH-CUT_1.1"); MENU = str(ROOT / "runner" / "menu.sh")
 def run(args):
     out = subprocess.run([str(ROOT / "runner" / "run_in_premiere.sh"), "scripts/64_stack_layers.jsx", "120", json.dumps({"seq": SEQ, **args})], capture_output=True, text=True).stdout
     if "\nOK" not in out: raise SystemExit("FAILED: " + out[-600:])

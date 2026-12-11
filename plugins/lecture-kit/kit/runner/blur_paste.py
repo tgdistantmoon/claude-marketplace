@@ -7,10 +7,10 @@ Usage: python3 runner/blur_paste.py <source start frame> <cut frame> [cut frame 
   2. per cut: 64 target (V14 only, playhead cut-44) -> Edit > Paste
 Hands off while it runs (menu automation).
 """
-import json, os, subprocess, sys, time
+import json, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-SEQ = os.environ.get("SEQ") or json.load(open(ROOT / "config" / "lecture.json"))["sequence"]; MENU = str(ROOT / "runner" / "menu.sh"); OFF, LEN = 44, 95
+SEQ = "HOC_MON01_L02_ROUGH-CUT_1.1"; MENU = str(ROOT / "runner" / "menu.sh"); OFF, LEN = 44, 95
 def run(args):
     out = subprocess.run([str(ROOT / "runner" / "run_in_premiere.sh"), "scripts/64_stack_layers.jsx", "120", json.dumps({"seq": SEQ, "tracks": [14], **args})], capture_output=True, text=True).stdout
     if "\nOK" not in out: raise SystemExit("FAILED: " + out[-600:])
